@@ -1,0 +1,135 @@
+<!-- 
+
+<div *ngIf="!showForm" class="container d-flex flex-column justify-content-center mt-5" >
+    <h2 class=" d-flex justify-content-center text-uppercase text-success mt-3"  style="letter-spacing: .1em;">Student List</h2>
+  <div class=" d-flex justify-content-end">
+        <button class="btn btn-outline-success" (click) = "fnAdd()">Add</button>
+    </div>
+    <table class="table table-bordered mt-3">
+        <thead class="table-light">
+            <tr>
+                <th class="">Sno</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>Short Bio</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let stud of students; let i = index">
+                <td> {{i+1}}</td>
+                <td>{{stud.name}} </td>
+                <td> </td>
+                <td> </td>
+                <td> </td>
+                <td> </td>
+                <td></td>
+                <td style="width: 200px;"> 
+                    <button class="btn btn-primary me-3" (click)="fnEdit(stud.id)">Edit</button>
+                    <button class="btn btn-danger" (click)="fnDelete(stud.id)">Delete</button>
+                </td>
+
+               
+            </tr>
+            <tr *ngIf="students.length == 0">
+                No user Found
+            </tr>
+        </tbody>
+
+    </table>
+</div>
+<app-child *ngIf="showForm" [student]="editStudent" (submitForm)="fnFormSubmited()"></app-child> -->
+<div class="container d-flex flex-column justify-content-center mt-5">
+
+  <h2 class="d-flex justify-content-center text-uppercase text-success mt-3" style="letter-spacing: .1em;">
+    Student List
+  </h2>
+
+  <div class="d-flex justify-content-end">
+    <!-- ADD BUTTON -->
+    <button 
+      type="button" 
+      class="btn btn-primary" 
+      data-bs-toggle="modal" 
+      data-bs-target="#myModal"
+      (click)="fnAdd()"
+    >
+      Add Student
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <table class="table table-bordered mt-3">
+    <thead class="table-light">
+      <tr>
+        <th>Sno</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>DOB</th>
+        <th>Gender</th>
+        <th>Short Bio</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let stud of students; let i = index">
+        <td>{{i+1}}</td>
+        <td>{{ stud.name }}</td>
+        <td>{{ stud.email }}</td>
+        <td>{{ stud.age }}</td>
+        <td>{{ stud.dob }}</td>
+        <td>{{ stud.gender }}</td>
+        <td>{{ stud.bio }}</td>
+
+        <td style="width: 200px;">
+          <button 
+            class="btn btn-primary me-3"
+            data-bs-toggle="modal" 
+            data-bs-target="#myModal"
+           (click)="fnEdit(stud.id)">
+            Edit
+          </button>
+
+          <button 
+            class="btn btn-danger" 
+            (click)="fnDelete(stud.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="students.length == 0">
+        <td colspan="8" class="text-center">No user found</td>
+      </tr>
+    </tbody>
+
+  </table>
+</div>
+
+
+<!-- MODAL WITH CHILD FORM -->
+<div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editStudent ? 'Edit Student' : 'Add Student' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" (click)="fnClose()"></button>
+      </div>
+
+      <div class="modal-body">
+        <app-child *ngIf="showForm"
+          [student]="editStudent"
+          (submitForm)="fnFormSubmited()"
+          >
+        </app-child>
+      </div>
+
+    </div>
+  </div>
+</div>
